@@ -1,0 +1,16 @@
+{# Search + sort bar. Expects: query, sort, sort_choices, optional category #}
+<form method="get" class="row g-2 align-items-center mb-4">
+  <div class="col-12 col-md">
+    <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search {% if category %}in {{ category.name }}{% else %}all movies{% endif %} by title, actor or keyword" aria-label="Search">
+  </div>
+  <div class="col-8 col-md-3">
+    <select name="sort" class="form-select" aria-label="Sort by">
+      {% for value, label in sort_choices %}
+        <option value="{{ value }}" {% if value == sort %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-4 col-md-auto">
+    <button class="btn btn-cv w-100" type="submit"><i class="bi bi-search"></i> Search</button>
+  </div>
+</form>

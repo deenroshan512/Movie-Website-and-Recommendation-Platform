@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:Arial,Helvetica,sans-serif;background:#f4f4f6;padding:24px;color:#222">
+  <table role="presentation" width="100%" style="max-width:560px;margin:auto;background:#fff;border-radius:8px;overflow:hidden">
+    <tr><td style="background:#e50914;color:#fff;padding:20px 24px;font-size:22px;font-weight:bold">CineVerse</td></tr>
+    <tr><td style="padding:24px">
+      <h2 style="margin-top:0">Welcome, {{ user.first_name }}!</h2>
+      <p>Your account <strong>{{ user.username }}</strong> has been created successfully.</p>
+      <p>Here's what you can do now:</p>
+      <ul>
+        <li>Add new movies with posters and YouTube trailers</li>
+        <li>Comment on movies and share your thoughts</li>
+        <li>Build your personal list of favourites and get recommendations</li>
+      </ul>
+      <p style="text-align:center;margin:28px 0">
+        <a href="{{ site_url }}" style="background:#e50914;color:#fff;padding:12px 24px;border-radius:6px;text-decoration:none">Start exploring</a>
+      </p>
+      <p>Happy watching!<br>The CineVerse Team</p>
+    </td></tr>
+  </table>
+</body>
+</html>

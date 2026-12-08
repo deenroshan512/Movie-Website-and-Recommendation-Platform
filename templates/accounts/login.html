@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="card cv-card auth-card mx-auto">
+    <div class="card-body p-4">
+      <h1 class="h3 mb-4">Log in</h1>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+        {% include "partials/form_field.html" with field=form.username %}
+        {% include "partials/form_field.html" with field=form.password %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-cv w-100">Log in</button>
+      </form>
+      <p class="text-center mt-3 mb-0 small">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

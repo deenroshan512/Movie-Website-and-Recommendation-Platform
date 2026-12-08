@@ -1,0 +1,136 @@
+:root {
+  --cv-accent: #e50914;
+  --cv-accent-hover: #ff2a35;
+  --cv-bg: #0f1115;
+  --cv-surface: #181b21;
+  --cv-border: #262a33;
+}
+
+body {
+  background: var(--cv-bg);
+}
+
+.cv-navbar {
+  background: rgba(15, 17, 21, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-brand {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--cv-accent) !important;
+}
+
+.btn-cv {
+  background: var(--cv-accent);
+  border-color: var(--cv-accent);
+  color: #fff;
+}
+.btn-cv:hover,
+.btn-cv:focus {
+  background: var(--cv-accent-hover);
+  border-color: var(--cv-accent-hover);
+  color: #fff;
+}
+
+.cv-footer {
+  border-top: 1px solid var(--cv-border);
+  background: var(--cv-surface);
+}
+
+.cv-hero {
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.25), rgba(15, 17, 21, 0) 60%), var(--cv-surface);
+  border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-card {
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-border);
+}
+
+/* Movie cards */
+.movie-card {
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+.movie-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.movie-card .poster {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+.movie-card .card-title {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.movie-card .stretched-link:focus-visible {
+  outline: 2px solid var(--cv-accent);
+}
+
+.rating-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffc107;
+  font-weight: 700;
+}
+
+.poster-lg {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.section-title {
+  font-weight: 700;
+  border-left: 4px solid var(--cv-accent);
+  padding-left: 0.6rem;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--cv-border);
+}
+.avatar-sm {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.avatar-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cv-border);
+  color: #adb5bd;
+}
+
+.auth-card {
+  max-width: 520px;
+}
+
+.form-text,
+.helptext {
+  color: #8b929c;
+}
+.errorlist {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.25rem 0 0;
+  color: #ff6b6b;
+  font-size: 0.875rem;
+}

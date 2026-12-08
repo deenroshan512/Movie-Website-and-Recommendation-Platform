@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Edit {{ object.title }}{% else %}Add a movie{% endif %}{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:860px">
+  <h1 class="h3 mb-4">{% if object %}Edit “{{ object.title }}”{% else %}Add a new movie{% endif %}</h1>
+  <form method="post" enctype="multipart/form-data" novalidate class="card cv-card">
+    <div class="card-body p-4">
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+      {% include "partials/form_field.html" with field=form.title %}
+      <div class="row">
+        <div class="col-md-6">{% include "partials/form_field.html" with field=form.category %}</div>
+        <div class="col-md-3">{% include "partials/form_field.html" with field=form.release_date %}</div>
+        <div class="col-md-3">{% include "partials/form_field.html" with field=form.rating %}</div>
+      </div>
+      {% include "partials/form_field.html" with field=form.description %}
+      {% include "partials/form_field.html" with field=form.actors %}
+      {% include "partials/form_field.html" with field=form.trailer_url %}
+      {% if object.poster %}
+        <div class="mb-2">
+          <img src="{{ object.poster.url }}" alt="Current poster" style="height:160px;border-radius:6px">
+          <div class="form-text">Current poster — choose a new file only if you want to replace it.</div>
+        </div>
+      {% endif %}
+      {% include "partials/form_field.html" with field=form.poster %}
+      {% if not nav_categories %}
+        <div class="alert alert-warning">No categories exist yet. An administrator must add categories before movies can be posted.</div>
+      {% endif %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-cv">{% if object %}Save changes{% else %}Add movie{% endif %}</button>
+        <a href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'movies:home' %}{% endif %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

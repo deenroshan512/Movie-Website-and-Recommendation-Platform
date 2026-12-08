@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My favourites{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 section-title mb-4">My favourites <span class="text-secondary fs-6">({{ page_obj.paginator.count }})</span></h1>
+  {% include "partials/movie_grid.html" with movies=page_obj empty_message="No favourites yet — tap the heart on any movie to save it here." %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

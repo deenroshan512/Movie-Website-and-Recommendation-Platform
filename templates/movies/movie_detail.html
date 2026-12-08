@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'movies:home' %}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{{ movie.category.get_absolute_url }}">{{ movie.category.name }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ movie.title }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <div class="col-md-4 col-lg-3">
+      <img src="{{ movie.poster.url }}" alt="Poster of {{ movie.title }}" class="poster-lg">
+    </div>
+    <div class="col-md-8 col-lg-9">
+      <h1 class="fw-bold mb-1">{{ movie.title }}</h1>
+      <div class="d-flex flex-wrap gap-3 align-items-center text-secondary mb-3">
+        <span class="badge text-bg-warning fs-6"><i class="bi bi-star-fill"></i> {{ movie.rating }}/10</span>
+        <span><i class="bi bi-calendar-event"></i> {{ movie.release_date|date:"j F Y" }}</span>
+        <a href="{{ movie.category.get_absolute_url }}" class="badge rounded-pill text-bg-secondary text-decoration-none">{{ movie.category.name }}</a>
+        <span><i class="bi bi-heart-fill text-danger"></i> {{ favorite_count }}</span>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'movies:toggle_favorite' movie.pk %}">
+            {% csrf_token %}
+            {% if is_favorite %}
+              <button class="btn btn-danger" type="submit"><i class="bi bi-heart-fill"></i> In favourites</button>
+            {% else %}
+              <button class="btn btn-outline-danger" type="submit"><i class="bi bi-heart"></i> Add to favourites</button>
+            {% endif %}
+          </form>
+        {% else %}
+          <a class="btn btn-outline-danger" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}"><i class="bi bi-heart"></i> Log in to save</a>
+        {% endif %}
+        {% if is_owner %}
+          <a href="{% url 'movies:edit' movie.pk %}" class="btn btn-outline-light"><i class="bi bi-pencil"></i> Edit</a>
+          <a href="{% url 'movies:delete' movie.pk %}" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Delete</a>
+        {% endif %}
+      </div>
+
+      <h2 class="h5">Overview</h2>
+      <p>{{ movie.description|linebreaksbr }}</p>
+
+      <h2 class="h5">Cast</h2>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        {% for actor in movie.actor_list %}
+          <a href="{% url 'movies:home' %}?q={{ actor|urlencode }}" class="badge rounded-pill text-bg-dark border text-decoration-none fw-normal fs-6">{{ actor }}</a>
+        {% endfor %}
+      </div>
+
+      <p class="small text-secondary">
+        Added {% if movie.added_by %}by <a href="{% url 'accounts:public_profile' movie.added_by.username %}">{{ movie.added_by.username }}</a>{% endif %}
+        on {{ movie.created_at|date:"j M Y" }}
+      </p>
+    </div>
+  </div>
+
+  <h2 class="h4 section-title mt-5 mb-3">Trailer</h2>
+  <div class="ratio ratio-16x9 mb-5" style="max-width:900px">
+    <iframe src="{{ movie.trailer_embed_url }}" title="{{ movie.title }} trailer" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+
+  {% if similar_movies %}
+    <h2 class="h4 section-title mb-3">More like this</h2>
+    <div class="mb-5">{% include "partials/movie_grid.html" with movies=similar_movies %}</div>
+  {% endif %}
+
+  <h2 class="h4 section-title mb-3" id="comments">Comments <span class="text-secondary fs-6">({{ comments|length }})</span></h2>
+  <div style="max-width:900px">
+    {% if user.is_authenticated %}
+      <form method="post" class="mb-4" novalidate>
+        {% csrf_token %}
+        {{ comment_form.text }}
+        {% for error in comment_form.text.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+        <button type="submit" class="btn btn-cv mt-2">Post comment</button>
+      </form>
+    {% else %}
+      <p><a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in</a> to join the discussion.</p>
+    {% endif %}
+
+    {% for comment in comments %}
+      <div class="d-flex gap-3 mb-3 p-3 rounded cv-card">
+        {% if comment.user.profile.avatar %}
+          <img src="{{ comment.user.profile.avatar.url }}" class="avatar-sm" alt="">
+        {% else %}
+          <span class="avatar-sm avatar-placeholder"><i class="bi bi-person"></i></span>
+        {% endif %}
+        <div class="flex-grow-1">
+          <div class="d-flex justify-content-between">
+            <div>
+              <a href="{% url 'accounts:public_profile' comment.user.username %}" class="fw-semibold">{{ comment.user.username }}</a>
+              <span class="small text-secondary ms-2">{{ comment.created_at|timesince }} ago</span>
+            </div>
+            {% if comment.user == user %}
+              <form method="post" action="{% url 'movies:delete_comment' comment.pk %}" onsubmit="return confirm('Delete this comment?');">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-link text-danger p-0" type="submit" title="Delete comment"><i class="bi bi-trash"></i></button>
+              </form>
+            {% endif %}
+          </div>
+          <p class="mb-0 mt-1">{{ comment.text|linebreaksbr }}</p>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-secondary">No comments yet. Start the conversation!</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

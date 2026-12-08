@@ -1,0 +1,13 @@
+<div class="card movie-card position-relative">
+  <img src="{{ movie.poster.url }}" class="card-img-top poster" alt="Poster of {{ movie.title }}" loading="lazy">
+  <span class="badge rating-badge"><i class="bi bi-star-fill"></i> {{ movie.rating }}</span>
+  <div class="card-body p-2">
+    <h3 class="card-title mb-1" title="{{ movie.title }}">
+      <a href="{{ movie.get_absolute_url }}" class="stretched-link text-reset text-decoration-none">{{ movie.title }}</a>
+    </h3>
+    <div class="small text-secondary d-flex justify-content-between">
+      <span>{{ movie.release_date.year }}</span>
+      <span>{{ movie.category.name }}</span>
+    </div>
+  </div>
+</div>

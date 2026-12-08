@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="card cv-card auth-card mx-auto">
+    <div class="card-body p-4">
+      <h1 class="h3 mb-1">Create your account</h1>
+      <p class="text-secondary mb-4">Join CineVerse to add movies, comment and build your favourites list.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}
+        {% include "partials/form_field.html" with field=form.username %}
+        <div class="row">
+          <div class="col-sm-6">{% include "partials/form_field.html" with field=form.first_name %}</div>
+          <div class="col-sm-6">{% include "partials/form_field.html" with field=form.last_name %}</div>
+        </div>
+        {% include "partials/form_field.html" with field=form.email %}
+        {% include "partials/form_field.html" with field=form.password1 %}
+        {% include "partials/form_field.html" with field=form.password2 %}
+        <button type="submit" class="btn btn-cv w-100">Sign up</button>
+      </form>
+      <p class="text-center mt-3 mb-0 small">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{# Expects: movies (iterable), optional empty_message #}
+<div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+  {% for movie in movies %}
+    <div class="col">{% include "partials/movie_card.html" %}</div>
+  {% empty %}
+    <div class="col-12"><p class="text-secondary">{{ empty_message|default:"No movies found." }}</p></div>
+  {% endfor %}
+</div>

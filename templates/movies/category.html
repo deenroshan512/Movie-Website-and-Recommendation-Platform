@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'movies:home' %}">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+    </ol>
+  </nav>
+  <h1 class="h3 section-title">{{ category.name }} <span class="text-secondary fs-6">({{ page_obj.paginator.count }})</span></h1>
+  {% if category.description %}<p class="text-secondary">{{ category.description }}</p>{% endif %}
+
+  <div class="d-flex flex-wrap gap-2 my-3">
+    {% for cat in nav_categories %}
+      <a href="{{ cat.get_absolute_url }}" class="btn btn-sm rounded-pill {% if cat == category %}btn-cv{% else %}btn-outline-secondary{% endif %}">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+
+  {% include "partials/filter_bar.html" %}
+  {% include "partials/movie_grid.html" with movies=page_obj empty_message="No movies in this category yet." %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

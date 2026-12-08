@@ -1,0 +1,14 @@
+{% autoescape off %}Hi {{ user.first_name }},
+
+Welcome to CineVerse! Your account "{{ user.username }}" has been created successfully.
+
+Here's what you can do now:
+  - Add new movies with posters and YouTube trailers
+  - Comment on movies and share your thoughts
+  - Build your personal list of favourites and get recommendations
+
+Start exploring: {{ site_url }}
+
+Happy watching!
+The CineVerse Team
+{% endautoescape %}

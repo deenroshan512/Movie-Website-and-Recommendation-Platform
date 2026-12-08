@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ object.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="card cv-card auth-card mx-auto">
+    <div class="card-body p-4 text-center">
+      <img src="{{ object.poster.url }}" alt="" style="height:180px;border-radius:6px" class="mb-3">
+      <h1 class="h4">Delete “{{ object.title }}”?</h1>
+      <p class="text-secondary">This permanently removes the movie, its comments and its place in everyone's favourites.</p>
+      <form method="post" class="d-flex gap-2 justify-content-center">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{{ object.get_absolute_url }}" class="btn btn-outline-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
